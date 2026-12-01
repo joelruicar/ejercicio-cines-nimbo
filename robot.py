@@ -46,7 +46,7 @@ def download_day(conn, base_url, day):
         tickets = read_field(page, "entradas")
         if tickets is None:
             raise PageError(f'No encuentro las entradas (id="entradas") en la página de {name} del {day}.')
-        total = read_field(page, "total-ventas")
+        total = read_field(page, "total-ventas") or read_field(page, "recaudacion")
         if total is None:
             raise PageError(f'No encuentro el total de ventas (id="total-ventas") en la página de {name} del {day}.')
 

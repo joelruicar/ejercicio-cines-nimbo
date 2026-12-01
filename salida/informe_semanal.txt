@@ -1,0 +1,37 @@
+INFORME SEMANAL DE TAQUILLA · CINES NIMBO
+Semana del lunes 23 al domingo 29 de noviembre de 2026
+
+Cine                  Entradas        Ingresos
+----------------------------------------------
+Nimbo Centro             8.850     71.306,10 €
+Nimbo Puerto             6.554     48.356,60 €
+Nimbo Estación           7.391     57.718,30 €
+Nimbo Ribera             5.343     38.171,80 €
+Nimbo Arenal             9.649     80.368,50 €
+Nimbo Las Lomas          4.752     32.646,60 €
+Nimbo Plaza Nueva        6.047     45.841,90 €
+Nimbo Torreón            6.377     46.563,80 €
+Nimbo Los Olivos         4.157     28.846,70 €
+Nimbo Alameda            8.044     63.408,50 €
+----------------------------------------------
+TOTAL                   67.164    513.228,80 €
+
+
+MARTES NIMBO · martes 24 de noviembre, todas las entradas a 4,90 €
+
+Cine                  Entradas        Ingresos   Coste del descuento
+--------------------------------------------------------------------
+Nimbo Centro             1.337      6.551,30 €            5.749,10 €
+Nimbo Puerto             1.133      5.551,70 €            4.078,80 €
+Nimbo Estación           1.087      5.326,30 €            4.348,00 €
+Nimbo Ribera               918      4.498,20 €            3.029,40 €
+Nimbo Arenal             1.331      6.521,90 €            6.122,60 €
+Nimbo Las Lomas            835      4.091,50 €            2.505,00 €
+Nimbo Plaza Nueva          972      4.762,80 €            3.693,60 €
+Nimbo Torreón            1.080      5.292,00 €            3.780,00 €
+Nimbo Los Olivos           658      3.224,20 €            1.974,00 €
+Nimbo Alameda            1.179      5.777,10 €            4.833,90 €
+--------------------------------------------------------------------
+TOTAL                   10.530     51.597,00 €           40.114,40 €
+
+Coste del descuento = entradas del martes x (precio normal - 4,90 €)
