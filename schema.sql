@@ -12,7 +12,9 @@ CREATE TABLE cinemas (
 CREATE TABLE sales (
     cinema_id INTEGER NOT NULL REFERENCES cinemas (id),
     day       TEXT    NOT NULL,             -- 'AAAA-MM-DD'
-    tickets   INTEGER NOT NULL,             -- entradas vendidas
-    total_eur REAL    NOT NULL,             -- total de ventas del día, en euros
+    tickets   INTEGER NOT NULL,             -- entradas no canceladas
+    total_eur REAL    NOT NULL,             -- ingresos netos del día, en euros
+    refunded_tickets INTEGER NOT NULL DEFAULT 0, -- entradas reembolsadas
+    refunded_eur REAL NOT NULL DEFAULT 0,        -- importe reembolsado, en euros
     PRIMARY KEY (cinema_id, day)
 );

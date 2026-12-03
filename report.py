@@ -33,7 +33,8 @@ def build_report(conn, week_start):
 
     week = conn.execute(
         """
-        SELECT c.name, COALESCE(SUM(s.tickets), 0), COALESCE(SUM(s.total_eur), 0)
+        SELECT c.name, COALESCE(SUM(s.tickets), 0), COALESCE(SUM(s.total_eur), 0),
+               COALESCE(SUM(s.refunded_eur), 0)
         FROM cinemas c
         LEFT JOIN sales s ON s.cinema_id = c.id AND s.day BETWEEN ? AND ?
         GROUP BY c.id
@@ -44,7 +45,8 @@ def build_report(conn, week_start):
 
     discount = conn.execute(
         """
-        SELECT c.name, c.normal_price, COALESCE(s.tickets, 0), COALESCE(s.total_eur, 0)
+        SELECT c.name, c.normal_price, COALESCE(s.tickets, 0), COALESCE(s.total_eur, 0),
+               COALESCE(s.refunded_eur, 0)
         FROM cinemas c
         LEFT JOIN sales s ON s.cinema_id = c.id AND s.day = ?
         ORDER BY c.id
@@ -56,32 +58,38 @@ def build_report(conn, week_start):
         "INFORME SEMANAL DE TAQUILLA · CINES NIMBO",
         week_title(week_start, week_end),
         "",
-        f"{'Cine':<20}{'Entradas':>10}{'Ingresos':>16}",
-        "-" * 46,
+        f"{'Cine':<20}{'Entradas':>10}{'Ingresos netos':>18}{'Devoluciones':>18}",
+        "-" * 66,
     ]
-    for name, tickets, total in week:
-        lines.append(f"{name:<20}{fmt_int(tickets):>10}{fmt_eur(total):>16}")
+    for name, tickets, total, refunded in week:
+        lines.append(f"{name:<20}{fmt_int(tickets):>10}{fmt_eur(total):>18}{fmt_eur(refunded):>18}")
     lines += [
-        "-" * 46,
-        f"{'TOTAL':<20}{fmt_int(sum(r[1] for r in week)):>10}{fmt_eur(sum(r[2] for r in week)):>16}",
+        "-" * 66,
+        f"{'TOTAL':<20}{fmt_int(sum(r[1] for r in week)):>10}"
+        f"{fmt_eur(sum(r[2] for r in week)):>18}{fmt_eur(sum(r[3] for r in week)):>18}",
         "",
         "",
         f"MARTES NIMBO · martes {tuesday.day} de {MONTHS[tuesday.month - 1]}, "
         f"todas las entradas a {fmt_eur(DISCOUNT_PRICE)}",
         "",
-        f"{'Cine':<20}{'Entradas':>10}{'Ingresos':>16}{'Coste del descuento':>22}",
-        "-" * 68,
+        f"{'Cine':<20}{'Entradas':>10}{'Ingresos netos':>16}{'Devoluciones':>16}{'Coste descuento':>22}",
+        "-" * 84,
     ]
     total_cost = 0
-    for name, normal_price, tickets, total in discount:
+    for name, normal_price, tickets, total, refunded in discount:
         cost = tickets * (normal_price - DISCOUNT_PRICE)
         total_cost += cost
-        lines.append(f"{name:<20}{fmt_int(tickets):>10}{fmt_eur(total):>16}{fmt_eur(cost):>22}")
+        lines.append(
+            f"{name:<20}{fmt_int(tickets):>10}{fmt_eur(total):>16}"
+            f"{fmt_eur(refunded):>16}{fmt_eur(cost):>22}"
+        )
     lines += [
-        "-" * 68,
+        "-" * 84,
         f"{'TOTAL':<20}{fmt_int(sum(r[2] for r in discount)):>10}"
-        f"{fmt_eur(sum(r[3] for r in discount)):>16}{fmt_eur(total_cost):>22}",
+        f"{fmt_eur(sum(r[3] for r in discount)):>16}"
+        f"{fmt_eur(sum(r[4] for r in discount)):>16}{fmt_eur(total_cost):>22}",
         "",
         f"Coste del descuento = entradas del martes x (precio normal - {fmt_eur(DISCOUNT_PRICE)})",
+        "Ingresos netos = ventas de sesiones realizadas; devoluciones = importe de sesiones canceladas.",
     ]
     return "\n".join(lines) + "\n"
