@@ -56,12 +56,17 @@ La creación de tests unitarios.
 ## Parte 3 · Una idea de producto (5–10 líneas)
 
 **Para quién:**
+Los responsables operativos de cada cine y Dirección.
 
 **Qué problema le resuelve:**
+Si un cine sufre un problema técnico, cancela sesiones o cae en ventas respecto a su histórico, no se ve en el informe hasta el lunes a las 10:00.
 
 **La versión más pequeña que harías primero:**
+Tras cada ejecución nocturna de download_day, comparar el día de cada cine con el mismo día de la semana anterior y enviar un correo corto solo si las ventas caen más de un porcentaje (p. ej. 30 %) o si hay cancelaciones.
 
 **Cómo sabrías que ha funcionado:**
+Cuando salta un aviso, el gerente del cine confirma o actúa ese mismo día (revisando sala/taquilla) en lugar de enterarse el lunes siguiente, reaccionando así a tiempo antes de perder el fin de semana.
+
 
 
 ## Notas
@@ -82,6 +87,7 @@ Yo:
 
 - Rastreé, identifiqué y solventé el error en el ejercicio 1 parte 1.
 - Comprobé el código generado y redacté las respuestas de la parte 2.
+- Ideé la parte 3.
 
 Copilot:
 
@@ -104,5 +110,5 @@ Para la segunda tarea, decidí modificar el reporte para que muestre también lo
 |---|---|
 | Parte 1 | 30 |
 | Parte 2 | 25 |
-| Parte 3 | |
+| Parte 3 | 10 |
 | Notas | 8 |
