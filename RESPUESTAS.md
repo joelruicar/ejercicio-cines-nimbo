@@ -91,9 +91,9 @@ Yo:
 
 Copilot:
 
--Ayudó a identificar arreglos para el ejercicio 2 parte 1.
--Complementó la justificación de A en la parte 2.
--Generó el código de la Parte 2.
+- Ayudó a identificar arreglos para el ejercicio 2 parte 1.
+- Complementó la justificación de A en la parte 2.
+- Generó el código de la Parte 2.
 
 **Algo en lo que la IA se equivocó o que tuviste que corregirle, y cómo te diste cuenta** (si no hubo nada, dilo tal cual):
 Pylance avisaba de un error de tipo en robot.py con el código generado por Copilot en
